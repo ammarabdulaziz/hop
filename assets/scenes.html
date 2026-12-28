@@ -61,6 +61,25 @@ html,body{width:1680px;height:1120px;overflow:hidden}
 .arc{position:absolute;inset:0;width:100%;height:100%}
 .fly{position:absolute;filter:drop-shadow(0 18px 20px #4a103066)}
 .fly .card{width:270px;height:184px;border:10px solid #fff;border-radius:16px;overflow:hidden;background:#fff}.fly .card svg{width:100%;height:100%;display:block}
+/* dark: the same scenes with both systems in dark mode. Open #to-mac-dark or #to-phone-dark */
+.dark .scene{background:#1F1218;color:#f2f0f1}
+.dark .floor{background:#2C1922}
+.dark .phone{box-shadow:0 0 0 2px #4a4045,0 30px 50px -18px #000c}
+.dark .screen{color:#eee0e4}
+.dark .sheet{background:#21191C}.dark .grab{background:#9c8b91}
+.dark :is(.prev p,.an p){color:#cdbbc1}
+.dark .targets.people{border-color:#42353a}
+.dark .lid{box-shadow:0 0 0 3px #59605c}
+.dark .base{background:linear-gradient(#767d79,#454b48);box-shadow:0 26px 34px -14px #000a}
+.dark .base::after{background:#363b38}
+.dark .win{background:#232224;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff26,0 26px 50px #000a}
+.dark .tb{background:#2e2d2f;border-color:#141315}
+.dark .files .sel .f{background:#3b3a3d}
+.dark .mn{background:#2d2a2cf5;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff26,0 14px 34px #0008}
+.dark .pop{background:#2d2c2e;box-shadow:0 0 0 1px #000,inset 0 0 0 1px #ffffff26,0 20px 44px #0009}
+.dark .pop .hd{border-color:#48474a}.dark .pop .hd small{color:#a9a6a8}
+.dark .an{background:#21191C}
+.dark .fly{filter:drop-shadow(0 18px 20px #000a)}
 </style>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2C6E9B"/><stop offset=".55" stop-color="#F3B98A"/><stop offset="1" stop-color="#F9DDA8"/></linearGradient>
@@ -113,4 +132,4 @@ html,body{width:1680px;height:1120px;overflow:hidden}
  <svg class="arc" viewBox="0 0 1680 1120"><path d="M640 300C700 20 1060 0 1190 170" fill="none" stroke="#E23B72" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 21"/></svg>
  <div class="fly" style="left:836px;top:22px;transform:rotate(8deg)"><svg width="156" height="200"><use href="#pdf"/></svg></div>
 </div>
-<script>document.getElementById(location.hash.slice(1)||'to-mac').classList.add('on')</script></html>
+<script>const [,name,dark]=location.hash.match(/^#(.+?)(-dark)?$/)||[,'to-mac'];document.getElementById(name).classList.add('on');document.documentElement.classList.toggle('dark',!!dark)</script></html>
