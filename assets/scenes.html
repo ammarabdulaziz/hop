@@ -1,0 +1,116 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Hop scenes</title>
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1680px;height:1120px;overflow:hidden}
+.scene{position:absolute;inset:0;background:#F9E1E9;overflow:hidden;font-family:-apple-system,system-ui;color:#1d1d1f}
+.scene:not(.on){display:none}
+.floor{position:absolute;left:0;right:0;bottom:0;height:190px;background:#F0C6D5}
+/* phone: 1 css px = 1 dp, zoomed */
+.phone{position:absolute;width:372px;height:806px;zoom:1.24;border-radius:50px;background:#0c0f0d;padding:9px;box-shadow:0 0 0 2px #2c322f,0 30px 50px -18px #4a103066}
+.screen{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;font-family:Roboto;background:#000;color:#1b1c1b}
+.sb{position:absolute;inset:14px 24px auto 26px;display:flex;align-items:center;gap:5px;color:#fff;font-size:14px;font-weight:500;z-index:3}
+.sb b{flex:1;font-weight:500}.sb svg{height:13px;fill:#fff}
+.pill{position:absolute;bottom:8px;left:50%;width:108px;height:4px;margin-left:-54px;border-radius:2px;background:currentColor;z-index:4}
+.photo{position:absolute;left:0;width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;height:392px;border-radius:28px 28px 0 0;background:#FCF3F6;padding:12px 18px}
+.grab{width:32px;height:4px;border-radius:2px;background:#8d7a81;margin:0 auto 14px}
+.sheet h3{font-size:18px;font-weight:500}
+.prev{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.prev .th{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:none}.prev .th svg{width:100%;height:100%}
+.prev p{font-size:14px;color:#5d4e54;margin-top:2px}
+.targets{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12.5px;line-height:16px}
+.targets .i{position:relative;width:58px;height:58px;margin:0 auto 13px;border-radius:50%;display:grid;place-items:center}
+.targets .i>svg{width:28px;height:28px}
+.targets.people{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid #ecd9df}
+.targets .face{font-size:21px;font-weight:500;color:#fff}
+.hop{border-radius:50%;overflow:hidden;width:100%;height:100%;background:#F7D9E3;display:grid;place-items:center}.hop svg{width:100%;height:100%}
+.tap::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:4px solid #E23B72}
+/* mac */
+.mac{position:absolute;width:1000px;height:660px}
+.lid{position:absolute;inset:0;border-radius:30px 30px 6px 6px;background:#101211;padding:16px 16px 22px;box-shadow:0 0 0 3px #9aa39d}
+.base{position:absolute;left:-58px;right:-58px;top:661px;height:28px;border-radius:4px 4px 26px 26px;background:linear-gradient(#e4e9e6,#a9b3ad);box-shadow:0 26px 34px -14px #4a103055}
+.base::after{content:'';position:absolute;left:50%;top:0;width:170px;margin-left:-85px;height:11px;border-radius:0 0 12px 12px;background:#939d97}
+.desk{position:relative;width:100%;height:100%;border-radius:16px 16px 2px 2px;overflow:hidden;background:#4A1030}
+.wall{position:absolute;inset:0;width:100%;height:100%}
+.bar{position:absolute;inset:0 0 auto;height:38px;display:flex;align-items:center;gap:22px;padding:0 20px;font-size:19px;color:#fff;background:#0002;font-weight:500}
+.bar b{font-weight:700}.bar i{flex:1}.bar svg{height:22px}
+.win{position:absolute;border-radius:16px;background:#fff;box-shadow:0 0 0 1px #0003,0 26px 50px #0006;overflow:hidden}
+.tb{height:58px;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:22px;font-weight:650;border-bottom:1px solid #e7e9e7}
+.tb u{width:15px;height:15px;border-radius:50%}
+.tb span{margin-left:14px}
+.files{display:grid;grid-template-columns:repeat(var(--n,3),1fr);padding:26px 14px;text-align:center;font-size:19px;gap:8px}
+.files .f{height:112px;display:grid;place-items:center;margin-bottom:9px}
+.files span{display:inline-block;padding:2px 9px;border-radius:6px}
+.files .sel span{background:#0a68d8;color:#fff}.files .sel .f{background:#e9ecea;border-radius:10px;width:128px;margin-left:auto;margin-right:auto}
+.pic{width:126px;height:84px;border:4px solid #fff;box-shadow:0 1px 5px #0005;overflow:hidden}.pic svg{width:100%;height:100%}
+.note{display:flex;align-items:center;gap:16px}
+.mn{position:absolute;right:16px;top:52px;width:452px;padding:16px 18px;border-radius:24px;background:#fcf6f8f5;box-shadow:0 0 0 1px #0002,0 14px 34px #0005;font-size:20px;line-height:26px}
+.mn .ic,.an .ic{width:54px;height:54px;border-radius:13px;overflow:hidden;flex:none}.ic svg{width:100%;height:100%;display:block}
+.mn b{font-weight:650}
+.pop{position:absolute;border-radius:14px;background:#f7f9f8;box-shadow:0 0 0 1px #0003,0 20px 44px #0006;padding:8px;font-size:20px}
+.pop .hd{display:flex;gap:12px;align-items:center;padding:8px 10px 14px;border-bottom:1px solid #dfe3e0;margin-bottom:8px;font-weight:600}
+.pop .hd small{display:block;font-size:16px;font-weight:400;color:#69706b}
+.pop p{display:flex;align-items:center;gap:13px;padding:8px 11px;border-radius:9px}
+.pop p.on{background:#0a68d8;color:#fff}
+.pop .g{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;overflow:hidden}.pop .g svg{width:20px;height:20px}.pop .g.h svg{width:32px;height:32px}
+.an{position:absolute;left:10px;right:10px;top:46px;padding:15px 16px;border-radius:26px;background:#FCF3F6;font-size:14.5px;line-height:20px;box-shadow:0 6px 20px #0004}
+.an .ic{width:42px;height:42px;border-radius:50%}
+.an b{font-weight:500;font-size:16px}.an p{color:#5d4e54}
+.clock{position:absolute;top:168px;left:0;right:0;text-align:center;color:#fff;font-size:92px;line-height:1;font-weight:300;letter-spacing:-.03em}
+.clock small{display:block;font-size:17px;font-weight:400;letter-spacing:0;margin-top:10px}
+.arc{position:absolute;inset:0;width:100%;height:100%}
+.fly{position:absolute;filter:drop-shadow(0 18px 20px #4a103066)}
+.fly .card{width:270px;height:184px;border:10px solid #fff;border-radius:16px;overflow:hidden;background:#fff}.fly .card svg{width:100%;height:100%;display:block}
+</style>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#2C6E9B"/><stop offset=".55" stop-color="#F3B98A"/><stop offset="1" stop-color="#F9DDA8"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5E163D"/><stop offset="1" stop-color="#2E0A1E"/></linearGradient>
+<symbol id="ph" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice"><rect width="300" height="200" fill="url(#sky)"/><circle cx="206" cy="92" r="17" fill="#FFF3D2"/><path d="M0 108H300V150H0Z" fill="#2F7F92"/><path d="M190 114h34M178 122h58M196 130h22" stroke="#FCE7B8" stroke-width="3" stroke-linecap="round"/><path d="M0 104C40 84 72 88 112 112C150 134 200 142 300 138V200H0Z" fill="#D98B52"/><path d="M0 128C60 120 96 150 150 160C200 168 250 156 300 164V200H0Z" fill="#A95B36"/><path d="M0 104C40 84 72 88 112 112C80 116 64 132 0 134Z" fill="#EDB071"/></symbol>
+<symbol id="pdf" viewBox="0 0 84 108"><path d="M6 1H56L82 27V101A6 6 0 0 1 76 107H8A6 6 0 0 1 2 101V7A6 6 0 0 1 8 1Z" fill="#fff" stroke="#c4cbc7" stroke-width="2"/><path d="M56 1V21A6 6 0 0 0 62 27H82Z" fill="#dfe5e1"/><path d="M15 40H68M15 51H68M15 62H50" stroke="#b9c2bc" stroke-width="4.5" stroke-linecap="round"/><rect x="12" y="75" width="44" height="21" rx="5" fill="#D93A3A"/><text x="34" y="91" text-anchor="middle" style="font-family:-apple-system,system-ui" font-weight="800" font-size="15" fill="#fff">PDF</text></symbol>
+<symbol id="folder" viewBox="0 0 120 92"><path d="M4 14A8 8 0 0 1 12 6H42L52 17H108A8 8 0 0 1 116 25V80A8 8 0 0 1 108 88H12A8 8 0 0 1 4 80Z" fill="#4AA3E8"/><path d="M4 32H116V80A8 8 0 0 1 108 88H12A8 8 0 0 1 4 80Z" fill="#79C1F6"/></symbol>
+<symbol id="ic" viewBox="0 0 64 64"><rect width="64" height="64" fill="#F7D9E3"/><rect x="9.5" y="14" width="37" height="26" rx="6" fill="#4A1030"/><rect x="33" y="20" width="21" height="33" rx="6" fill="#E23B72"/><path d="M39 20H46.5V34A6 6 0 0 1 40.5 40H33V26A6 6 0 0 1 39 20Z" fill="#fff"/></symbol>
+<symbol id="icr" viewBox="-7 -5.500 78 78"><rect x="-7" y="-7" width="80" height="82" fill="#F7D9E3"/><rect x="9.5" y="14" width="37" height="26" rx="6" fill="#4A1030"/><rect x="33" y="20" width="21" height="33" rx="6" fill="#E23B72"/><path d="M39 20H46.5V34A6 6 0 0 1 40.5 40H33V26A6 6 0 0 1 39 20Z" fill="#fff"/></symbol>
+<symbol id="glyph" viewBox="9.5 14 44.500 39"><path fill-rule="evenodd" fill="#fff" d="M15.5 14H40.5A6 6 0 0 1 46.5 20V34A6 6 0 0 1 40.5 40H15.5A6 6 0 0 1 9.5 34V20A6 6 0 0 1 15.5 14ZM39 20H48A6 6 0 0 1 54 26V47A6 6 0 0 1 48 53H39A6 6 0 0 1 33 47V26A6 6 0 0 1 39 20Z"/></symbol>
+<symbol id="wall" viewBox="0 0 968 622" preserveAspectRatio="xMidYMid slice"><rect width="968" height="622" fill="url(#w)"/><path d="M-40 640C120 260 380 240 520 640Z" fill="#97244F"/><path d="M400 640C560 380 860 330 1040 640Z" fill="#E23B72"/></symbol>
+<symbol id="wifi" viewBox="0 3 24 19"><path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4Z"/></symbol>
+<symbol id="cell" viewBox="2 2 20 20"><path d="M2 22H22V2Z"/></symbol>
+<symbol id="bat" viewBox="6 2 12 20"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4Z"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 4H20A2 2 0 0 1 22 6V15A2 2 0 0 1 20 17H9L4 21V17A2 2 0 0 1 2 15V6A2 2 0 0 1 4 4Z" fill="#fff"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5" fill="#fff"/><path d="M4 8L12 13.5L20 8" fill="none" stroke="var(--c,#555)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="print" viewBox="0 0 24 24"><path d="M7 3H17V7H7ZM4 8H20A2 2 0 0 1 22 10V17H18V14H6V17H2V10A2 2 0 0 1 4 8ZM8 16H16V21H8Z" fill="#fff"/></symbol>
+<symbol id="air" viewBox="0 0 24 24"><g fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><path d="M5.5 18A9 9 0 1 1 18.500 18"/><path d="M8.500 14.500A4.500 4.500 0 1 1 15.500 14.500"/></g><circle cx="12" cy="12" r="1.800" fill="#fff"/></symbol>
+<symbol id="memo" viewBox="0 0 24 24"><path d="M5 3H19V21H5Z" fill="#fff"/><path d="M8 8H16M8 12H16M8 16H13" stroke="#E3A400" stroke-width="2" stroke-linecap="round"/></symbol>
+</defs></svg>
+
+<div class="scene" id="to-mac"><div class="floor"></div>
+ <div class="mac" style="left:606px;top:268px"><div class="base"></div><div class="lid"><div class="desk"><svg class="wall"><use href="#wall"/></svg>
+  <div class="bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i></i><svg width="25"><use href="#glyph"/></svg><svg width="24" fill="#fff"><use href="#wifi"/></svg><span>9:41</span></div>
+  <div class="win" style="left:200px;top:196px;width:620px;height:350px"><div class="tb"><u style="background:#FF5F57"></u><u style="background:#FEBC2E"></u><u style="background:#28C840"></u><span>Downloads</span></div>
+   <div class="files"><div class="sel"><div class="f"><div class="pic" style="width:112px;height:76px"><svg><use href="#ph"/></svg></div></div><span>Inland sea.jpg</span></div><div><div class="f"><svg width="66" height="86"><use href="#pdf"/></svg></div><span>Trip plan.pdf</span></div><div><div class="f"><svg width="108" height="84"><use href="#folder"/></svg></div><span>Recipes</span></div></div></div>
+  <div class="mn note"><div class="ic"><svg><use href="#ic"/></svg></div><div><b>Received Inland sea.jpg</b><br>Saved to Downloads</div></div>
+ </div></div></div>
+ <div class="phone" style="left:72px;top:72px"><div class="screen"><div class="sb"><b>9:41</b><svg width="16"><use href="#wifi"/></svg><svg width="13"><use href="#cell"/></svg><svg width="8"><use href="#bat"/></svg></div>
+  <svg class="photo" style="top:104px;height:248px"><use href="#ph"/></svg>
+  <div class="sheet"><div class="grab"></div><div class="prev"><div class="th"><svg><use href="#ph"/></svg></div><div><h3>Sharing 1 photo</h3><p>Inland sea.jpg</p></div></div>
+   <div class="targets people"><div><div class="i tap"><div class="hop"><svg><use href="#icr"/></svg></div></div><b style="font-weight:600">MacBook Air</b></div><div><div class="i face" style="background:#7D5BA6">S</div>Sara</div><div><div class="i face" style="background:#C2603F">Y</div>Yusuf</div><div><div class="i face" style="background:#3F6FB5">M</div>Maryam</div></div>
+   <div class="targets"><div><div class="i"><div class="hop"><svg><use href="#icr"/></svg></div></div>Send to Mac</div><div><div class="i" style="background:#4C7DD0"><svg><use href="#chat"/></svg></div>Messages</div><div><div class="i" style="background:#B5483E;--c:#B5483E"><svg><use href="#mail"/></svg></div>Email</div><div><div class="i" style="background:#5C6A63"><svg><use href="#print"/></svg></div>Print</div></div>
+  </div><div class="pill"></div></div></div>
+ <svg class="arc" viewBox="0 0 1680 1120"><path d="M478 330C560 60 900 20 1020 256" fill="none" stroke="#E23B72" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 21"/></svg>
+ <div class="fly" style="left:600px;top:46px;transform:rotate(-7deg)"><div class="card"><svg><use href="#ph"/></svg></div></div>
+</div>
+
+<div class="scene" id="to-phone"><div class="floor"></div>
+ <div class="mac" style="left:88px;top:268px"><div class="base"></div><div class="lid"><div class="desk"><svg class="wall"><use href="#wall"/></svg>
+  <div class="bar"><b>Finder</b><span>File</span><span>Edit</span><span>View</span><i></i><svg width="25"><use href="#glyph"/></svg><svg width="24" fill="#fff"><use href="#wifi"/></svg><span>9:41</span></div>
+  <div class="win" style="left:46px;top:92px;width:640px;height:440px"><div class="tb"><u style="background:#FF5F57"></u><u style="background:#FEBC2E"></u><u style="background:#28C840"></u><span>Documents</span></div>
+   <div class="files"><div><div class="f"><svg width="108" height="84"><use href="#folder"/></svg></div><span>Recipes</span></div><div class="sel"><div class="f"><svg width="72" height="93"><use href="#pdf"/></svg></div><span>Trip plan.pdf</span></div><div></div></div></div>
+  <div class="pop" style="left:436px;top:166px;width:330px"><div class="hd"><svg width="37" height="48"><use href="#pdf"/></svg><div>Trip plan.pdf<small>PDF document</small></div></div>
+   <p><span class="g" style="background:#1E8BF0"><svg><use href="#air"/></svg></span>AirDrop</p><p><span class="g" style="background:#2E9BF5;--c:#2E9BF5"><svg><use href="#mail"/></svg></span>Mail</p><p><span class="g" style="background:#35C759"><svg><use href="#chat"/></svg></span>Messages</p><p><span class="g" style="background:#F5C02C"><svg><use href="#memo"/></svg></span>Notes</p><p class="on"><span class="g h"><svg><use href="#ic"/></svg></span>Send to Phone</p></div>
+ </div></div></div>
+ <div class="phone" style="right:58px;top:72px"><div class="screen"><svg class="photo" style="top:0;height:100%"><use href="#wall"/></svg><div class="sb"><b>9:41</b><svg width="16"><use href="#wifi"/></svg><svg width="13"><use href="#cell"/></svg><svg width="8"><use href="#bat"/></svg></div>
+  <div class="an note"><div class="ic"><svg><use href="#icr"/></svg></div><div><b>Received Trip plan.pdf</b><p>Saved to Downloads/Hop</p></div></div>
+  <div class="clock">9:41<small>Friday 1 January</small></div><div class="pill" style="color:#fff"></div></div></div>
+ <svg class="arc" viewBox="0 0 1680 1120"><path d="M640 300C700 20 1060 0 1190 170" fill="none" stroke="#E23B72" stroke-width="7" stroke-linecap="round" stroke-dasharray="1 21"/></svg>
+ <div class="fly" style="left:836px;top:22px;transform:rotate(8deg)"><svg width="156" height="200"><use href="#pdf"/></svg></div>
+</div>
+<script>document.getElementById(location.hash.slice(1)||'to-mac').classList.add('on')</script></html>
