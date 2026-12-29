@@ -39,3 +39,7 @@ authenticates the Bluetooth messages and derives the direct network's name and p
 and `keyPassword`. Without that file, `./gradlew assembleRelease` signs with your debug key, and such a build can't update the official one.
 
 The pictures in `assets/` are drawn in `assets/scenes.html` (open it with `#to-mac` or `#to-phone` at 1680 by 1120).
+
+## License
+
+[MIT](LICENSE)
